@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两个端点均被严格不等式排除。原刊允许右端点，故同一组整数在原刊长度 L 内可用，当且仅当它在开区间长度 L+1 内可用。",
+      "clause": "matching",
+      "conclusion": "每项满足 m<a i<m+L，且第 k 项为 k 的倍数。这三个合取条件正好给出固定长度的开区间匹配。",
+      "definitions": "i.val+1 将零基 Fin n 双射到一至 n，Function.Injective a 将不同除数分配到两两不同的倍数。",
+      "dependencies": "该局部谓词只用有限索引、自然数运算、整除与函数单射，对应上游固定文件第 43–46 行的 HasDivisibleDistinctTuple。",
+      "hypotheses": "n 取正整数的渐近范围，m 与 L 在自然数中取值。a i>m≥0 保证原稿中所有允许的整数匹配项也都是自然数。",
+      "nonvacuity": "n≥1 时至少需要一个匹配项。例取每项 k(m+1)，它们互异且满足各自整除条件，取足够大的 L 即可全部放入。",
+      "quantifiers": "固定 n、m、L 后存在一个整组匹配函数 a。单一函数同时满足遍历全部 Fin n 索引的区间与整除条件。",
+      "scope_and_credit": "原刊第 1 节由 Erdős 与 Pomerance 定义该匹配。Bloom 的第 711 题采用开区间版本，冻结稿的两个语言版本一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小长度是整数，上界是实数，Lean 先将 L 转为实数再比较，并允许上界恰等于最小长度。对 n≥1，开区间至少需要 n+1 的长度。",
+      "clause": "minimum-length",
+      "conclusion": "给定一个受上界约束的可行 L，最小长度至多为 L。反向若最小长度满足上界，可直接选它作为 Lean 的见证。",
+      "definitions": "稿中 f(n,m) 是所有可行正整数长度的最小元。Lean 直接问是否有可行长度不超过指定上界，这与最小元满足同一上界等价。",
+      "dependencies": "由整数集合取最小值的性质即可验证等价性。上游第（i）问同样使用一个受界的匹配长度，实数幂对应两种语言的幂式。",
+      "hypotheses": "n≥1 时匹配包含至少一个大于 m 的整数，小于等于一的长度均不可行，所以 Lean 自然数见证自动满足题面的正整数要求。",
+      "nonvacuity": "对固定参数，匹配 k(m+1) 给出非空的可行长度集。自然数良序性保证最小元，长度界仍须对每个起点另行满足。",
+      "quantifiers": "对每个已达门槛的 n 和每个 m 分别选择 L 和匹配函数。长度与匹配可随 n、m 变化，实数幂上界只随 n 变化。",
+      "scope_and_credit": "原刊定义的是最短可行长度，所问是对这个长度作统一渐近估计。冻结声明足以检验该估计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 属于周期剩余类零，m=P 给出同值的正起点。把 n 的门槛提高到 2 即可同时处理 Lean 自然数域和渐近比较。",
+      "clause": "worst-start",
+      "conclusion": "一个周期内只有有限多个最短长度值，最大值必取到。全部 m 的最短长度都满足上界，当且仅当这个最大值满足上界。",
+      "definitions": "设 P 为一至 n 的最小公倍数。平移起点与匹配值 P 保持两个区间不等式及整除关系，逆平移在从 m+P 起始的区间也合法。",
+      "dependencies": "周期性来自原刊第 1 节及上述整除保持的平移。Lean 用对起点逐一量化表达最大值上的共同上界。",
+      "hypotheses": "固定正 n 使 P 为正整数。原刊的正起点包含一个完整周期，冻结稿也纳入起点零，其最短长度与起点 P 相同。",
+      "nonvacuity": "各起点有有限的最短长度，且至少有一个起点取到最坏值。若某起点超界，则最大值超界，且同一剩余类中的正起点也超界。",
+      "quantifiers": "先选 N，随后对每个 n≥N 要求全部自然数起点 m 满足同一上界。m 位于门槛之后的全称量词中，门槛对所有起点通用。",
+      "scope_and_credit": "这是原刊问题 2 在第 4 节提出的明确渐近猜想。第 5 节讨论周期平均值，第（ii）问比较最坏值与对角值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限多个失败点可用抬高门槛吸收。原刊右闭上界转为开区间时先用 ε/2，再取 n 足够大使 n^(1+ε/2)+1≤n^(1+ε)。开区间上界向右闭直接传递。",
+      "clause": "asymptotic-bound",
+      "conclusion": "证明该闭合 Prop 即证明近线性统一上界。否证等价于给出某个固定正 ε，使任意门槛之后仍有 n 及起点 m 的最短长度超过 n^(1+ε)。",
+      "definitions": "Tendsto error atTop 到实数零的邻域等价于 error 相对常数 1 为小 o。显式门槛等价于自然数在 atTop 的最终成立。",
+      "dependencies": "由误差趋零，给定 ε>0 最终有 error(n)≤ε。结合正底数幂单调性得到题面的 ε 表述。反向用周期最大值和上式构造单一误差。",
+      "hypotheses": "可把门槛抬至 n≥2，使底数为正且实数幂对指数递增，并允许用 log n 作分母。n 之外没有关于 m 的限制。",
+      "nonvacuity": "若每个正 ε 的最终上界均成立，记 W(n) 为开区间最坏最短长度。对 n≥2 取 error(n)=log W(n)/log n−1。W(n)≥n+1 保证误差非负，每个正 ε 的最终上界使误差趋于零。",
+      "quantifiers": "先存在一个只依赖 n 的 error 趋于零，再存在统一门槛 N。每个 n≥N 的全部 m 都受同一指数界约束，随后才选 L 与匹配。",
+      "scope_and_credit": "Erdős 与 Pomerance 在定理 4 后提出此上界。van Doorn 定理 1 给出第（ii）问的发散下界。固定上游第（i）问仅有占位证明，本站的证明或否证方向由正式回执确定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77d97817f47c21e32e1ce64799d12f24ea7497a0a6bcfeefeab35d8b80747d79",
+  "repository": "lean4human/L4H-20261214-041417-FF94-Erdos711WorstCaseLengthForDistinctMultiples",
+  "reviewer_operation": "site-review-18b7vQpRwRPaSTNR0O0wImsBFRigH3d2ubHQ1v9gsac",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 的 SHA-256 为 dd35144a3c1462a02a49cabd2de078da85e7c3c0f83d2c820128b5b28a9da866。印本第 147 页定义右闭区间长度和正起点，第 155 页在任意正整数 n、m 上陈述定理 4，第 156 页在其证明后、第 5 节标题前提出近线性猜想。因此管理引文所用 `original-conjecture`、Erdős 与 Pomerance 署名、`sourceYear: 1980` 和两处页码都有原件依据。旧预检的 `source.locator` 将首项标为 “§5 end” 并把差值归至 §7。精确定位分别是第 4 节末、印本第 156 页，以及第 6 节式（21）前、印本第 160 页。当前冻结稿已采用首项的正确位置。https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=10 https://users.renyi.hu/~p_erdos/1980-13.pdf#page=14\n\n管理引文中的 Bloom 索引对应该页题面区块的第一条陈列式。英文与中文标题均指明第 711 题第（i）问，双语定义使用同一开区间约定。数学分类为 `number-theory`，来源为 `research-paper`，原文形式为 `conjecture`，登记为 `open-question`。定理 4 的归功只覆盖其统一的二分之三次幂阶上界。https://www.erdosproblems.com/711#content\n\nFormal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b、blob d0170ecd49a0621d4f3e951de1d0ec9690dab6a5 的第 43–46 行定义开区间匹配，第 57–60 行登记第（i）问，证明体为 `sorry`。文件首部标明 Apache License 2.0。本站目标与该命题同向，外层趋零条件和最终性分别以 Tendsto 与显式阈值表达。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/711.lean#L57\n\nWouter van Doorn 的 arXiv:2601.16972v1（2026 年 1 月 23 日）定理 1 及第 2 节证明，对每个充分大的 n，最坏起点长度与对角长度之差严格超过 0.36 n log n / log log n。切换端点后两项同时加一，差值保留，故完整回答第（ii）问。该下界与第（i）问的近线性上界相容。该版声明 arXiv.org perpetual non-exclusive license。未在核对的资料中发现第（i）问的完整证明或否证，因此本站该条目没有依据登记 `prior-solution` 或 `written-proof`。https://arxiv.org/html/2601.16972v1#ThmErdPom1\n\n该次审核确认冻结题源和形式化的对应关系。管理回执的准入阶段为 awaiting_target。站内目标准入和 proved 或 disproved 状态以同一题仓、PR、固定提交的正式 CI 结论及同一运行与尝试的必要产物为准。",
+  "source_digest": "791e199d38c4e7a74fb233b013f29a1d75af03bd66a38efeeae6305ba8a9d07a",
+  "target_id": "proposition"
+}
