@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-041417-FF94-Erdos711WorstCaseLengthForDistinctMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c0d69e4718b01c9cbf9aefb4c2189208d64018ba64cbd7c4a041848ec650b9a0",
+      "source": {
+        "revision": "94859f3f31d664b87f6d09296fb4eaf1a42c9965",
+        "path": "README.md",
+        "sha256": "3a3e6add1ef7ff5ac0a2a0803b2f32670ac70cbeeca5ef59d1e7d1256d8c5b35",
+        "authors": [
+          "Paul Erdős",
+          "Carl Pomerance"
+        ],
+        "locator": "Printed page 156, conjecture after the proof of Theorem 4.",
+        "prior_credit": "Erdős and Pomerance formulated the conjecture and proved a uniform upper bound of order n to the three-halves power in Theorem 4."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that, as $n\\to\\infty$, the maximum of $f(n,m)$ over all starting points $m$ satisfies\n$$\\max_{m\\ge 0} f(n,m)\\le n^{1+o(1)}.$$\nEquivalently, for every $\\varepsilon>0$ there is a threshold such that for every $n$ beyond it and every $m$, the minimum length is at most $n^{1+\\varepsilon}$.",
+          "title": "Erdős Problem 711 (i) on the worst-case interval length for matching distinct multiples",
+          "value": "A formal statement makes explicit that one asymptotic exponent bound works uniformly for every interval start."
+        },
+        "zh": {
+          "statement": "证明当 $n\\to\\infty$ 时，对所有起点 $m$ 取最大值得到的最短区间长度满足\n$$\\max_{m\\ge 0} f(n,m)\\le n^{1+o(1)}.$$\n等价地，对任意 $\\varepsilon>0$，当 $n$ 充分大时，对每个 $m$ 都有 $f(n,m)\\le n^{1+\\varepsilon}$，且 $n$ 的门槛对所有 $m$ 相同。",
+          "title": "Erdős 第 711 题（i） 匹配互异倍数所需区间长度的统一上界",
+          "value": "形式化命题明确要求同一个渐近指数界对全部区间起点成立。"
+        }
+      }
+    }
+  }
 }
