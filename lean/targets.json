@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c0d69e4718b01c9cbf9aefb4c2189208d64018ba64cbd7c4a041848ec650b9a0",
-      "source": {
-        "revision": "c491f1f30cc67f914abe17ec42cbd4fae1ddfdcb",
-        "path": "README.md",
-        "sha256": "791e199d38c4e7a74fb233b013f29a1d75af03bd66a38efeeae6305ba8a9d07a",
-        "authors": [
-          "Paul Erdős",
-          "Carl Pomerance"
-        ],
-        "locator": "Printed page 156, conjecture after the proof of Theorem 4.",
-        "prior_credit": "Erdős and Pomerance formulated the conjecture and proved a uniform upper bound of order n to the three-halves power in Theorem 4."
-      },
       "reading": {
         "en": {
           "statement": "Prove that, as $n\\to\\infty$, the maximum of $f(n,m)$ over all starting points $m$ satisfies\n$$\\max_{m\\ge 0} f(n,m)\\le n^{1+o(1)}.$$\nEquivalently, for every $\\varepsilon>0$ there is a threshold such that for every $n$ beyond it and every $m$, the minimum length is at most $n^{1+\\varepsilon}$.",
@@ -36,7 +23,44 @@
           "title": "Erdős 第 711 题（i） 匹配互异倍数所需区间长度的统一上界",
           "value": "形式化命题明确要求同一个渐近指数界对全部区间起点成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 可通过抬高渐近门槛排除。对 n≥1，空开区间无法容纳单射匹配，且容纳 n 个不同整数至少需要 n+1 的长度。m=0 可平移到正起点 P。对原刊长度多加的 1，先用 ε/2 的上界，再取 n 足够大使 2≤n^(ε/2)，便得到开区间的 ε 上界。反向由 g≤f 立即得到。",
+        "correspondence": {
+          "conclusion": "任给正 ε，存在只依赖 ε 的门槛 N。对所有 n≥N 及每个 m，存在实数值不超过 n^(1+ε) 的可行整数长度。Lean 的单一实值误差函数与此表述等价。",
+          "correspondence": "Fin n 的零基索引加一得到原刊的除数。单射编码互异性，两个严格不等式编码开端点。给定 n 与 m，上界之内存在可行长度当且仅当最小可行长度在上界之内。起点全称量化把该上界施加于周期内的最大值。",
+          "definitions": "原刊第 1 节以左开右闭的整数区间定义最短长度并指出其起点周期。冻结稿与第 711 题网页的第一个陈列式同用开区间。记原刊最短长度为 g(n,m)，本站长度为 f(n,m)，则整数端点给出 f(n,m)=g(n,m)+1。https://users.renyi.hu/~p_erdos/1980-13.pdf#page=1 https://www.erdosproblems.com/711#content",
+          "hypotheses": "冻结稿两种语言均要求 n 为正整数且 m 为非负整数。原刊的 m 为正整数。令 P 为一到 n 的最小公倍数，正起点 P 复现起点零，保留相同的最坏值。Lean 的自然数 n 可用门槛至少为 2 表达原题的渐近范围。",
+          "reviewer": "site-review-18b7vQpRwRPaSTNR0O0wImsBFRigH3d2ubHQ1v9gsac",
+          "scope": "本条对应第 711 题的第一个陈列式。定理 4 已得统一的二分之三次幂阶上界，印本第 156 页的近线性上界为猜想。第 5 节的平均值、对角起点估计及第（ii）问的差值发散分别是其他目标。",
+          "source_statement": "Erdős 与 Pomerance 的一九八零年原刊第 4 节末、印本第 156 页在定理 4 的证明后写道 “We conjecture that f(n,m) ≤ n^{1+o(1)}.” 第 1 节把最坏起点列为问题 2，第 4 节在任意正整数 n、m 的统一估计之后提出该渐近改进。https://users.renyi.hu/~p_erdos/1980-13.pdf#page=10"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用有限索引、单射、自然数整除、实数幂及趋零滤子。已比对管理回执修订 3、冻结 Git 文本及目标 SHA-256。指定 KaTeX 0.19.1 渲染英文题面 8 处、英文假设 12 处、中文题面 9 处、中文假设 13 处。核对了最大值下标、幂指数、端点、整除符及周期表达式。Lean elaboration 与站内准入依据同修订的题仓正式检查和交付产物。",
+        "domains": "n、m、L 和匹配项取自然数，i 遍历有限类型 Fin n，误差函数取实值。因 m≥0 且每个匹配项严格大于 m，自然数上的匹配覆盖该区间内全部整数候选。",
+        "evidence": {
+          "audit_sha256": "2183fa1bcb74ab16702a9bd73146133849d2e9fa32559942e0878d2133556b21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77d97817f47c21e32e1ce64799d12f24ea7497a0a6bcfeefeab35d8b80747d79"
+        },
+        "nonvacuity": "任给正 n 和非负 m，选择 a_k=k(m+1)，令 L=n(m+1)-m+1，即给出符合全部匹配条件的有限长度。每个起点的最短长度因此存在，且有限个周期剩余类保证有最大值。目标另外要求这些长度全都满足统一的近线性上界。",
+        "preparer": "site-publication-c491f1f30cc67f914abe17ec42cbd4fae1ddfdcb",
+        "reviewer": "site-review-18b7vQpRwRPaSTNR0O0wImsBFRigH3d2ubHQ1v9gsac",
+        "source_sha256": "791e199d38c4e7a74fb233b013f29a1d75af03bd66a38efeeae6305ba8a9d07a",
+        "target_digest": "c0d69e4718b01c9cbf9aefb4c2189208d64018ba64cbd7c4a041848ec650b9a0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Carl Pomerance"
+        ],
+        "locator": "Printed page 156, conjecture after the proof of Theorem 4.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Pomerance formulated the conjecture and proved a uniform upper bound of order n to the three-halves power in Theorem 4.",
+        "revision": "c491f1f30cc67f914abe17ec42cbd4fae1ddfdcb",
+        "sha256": "791e199d38c4e7a74fb233b013f29a1d75af03bd66a38efeeae6305ba8a9d07a"
+      },
+      "state": "ready",
+      "target_digest": "c0d69e4718b01c9cbf9aefb4c2189208d64018ba64cbd7c4a041848ec650b9a0"
     }
   }
 }
